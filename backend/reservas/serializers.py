@@ -3,6 +3,7 @@ from .models import Reserva
 
 class ReservaSerializer(serializers.ModelSerializer):
     class Meta:
+        read_only_fields = ["usuario"]
         model = Reserva
         fields = ["id", "hora_inicio", "hora_fin", "fecha", "cantidad_personas", "usuario"]
 
