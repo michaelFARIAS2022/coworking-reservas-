@@ -1,0 +1,40 @@
+<div class="container mt-4" style="max-width: 500px">
+  <h2 class="mb-3">{{ id ? 'Editar reserva' : 'Nueva reserva' }}</h2>
+
+  <form (ngSubmit)="guardar()">
+    <div class="mb-3">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" name="fecha" [(ngModel)]="fecha" required />
+      @if (errores()['fecha']) {
+        <div class="text-danger">{{ errores()['fecha'][0] }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Hora de inicio</label>
+      <input type="time" class="form-control" name="hora_inicio" [(ngModel)]="horaInicio" required />
+      @if (errores()['hora_inicio']) {
+        <div class="text-danger">{{ errores()['hora_inicio'][0] }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Hora de fin</label>
+      <input type="time" class="form-control" name="hora_fin" [(ngModel)]="horaFin" required />
+      @if (errores()['hora_fin']) {
+        <div class="text-danger">{{ errores()['hora_fin'][0] }}</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Cantidad de personas</label>
+      <input type="number" class="form-control" name="cantidad" [(ngModel)]="cantidad" required />
+      @if (errores()['cantidad_personas']) {
+        <div class="text-danger">{{ errores()['cantidad_personas'][0] }}</div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a routerLink="/reservas" class="btn btn-secondary ms-2">Cancelar</a>
+  </form>
+</div>
